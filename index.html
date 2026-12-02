@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a09">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sic Mundus">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Sic Mundus · Temporal Access</title>
+<style>
+:root{--gold:#c4a35d;--muted:#776440;--bg:#090a09}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#070807;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 38%,#211b10 0,#0c0d0b 44%,#070807 100%);color:#dfc98f;font-family:Georgia,serif;display:flex;padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));overflow-x:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+body:before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:.13;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#b99b5a 4px,transparent 5px);mix-blend-mode:screen}
+.app{width:min(100%,440px);position:relative;text-align:center;margin:auto}
+.top{display:flex;justify-content:space-between;font:10px/1.4 Arial,sans-serif;letter-spacing:.28em;color:#a38a54;border-bottom:1px solid #40351f;padding:0 2px 13px}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.42em;color:#8c7547;margin:25px 0 13px}
+h1{font-size:clamp(27px,8vw,36px);font-weight:400;letter-spacing:.16em;margin:0;color:#e2c77e;text-shadow:0 0 18px #8e6b2d}
+.subtitle{font:9px Arial,sans-serif;letter-spacing:.35em;color:#87734b;margin-top:10px}
+.crest-wrap{margin:27px auto 22px;width:min(74vw,280px);height:min(74vw,280px);display:grid;place-items:center;position:relative}
+.crest-wrap:before,.crest-wrap:after{content:"";position:absolute;border:1px solid #6d5932;border-radius:50%;top:1%;left:1%;right:1%;bottom:1%;opacity:.7}
+.crest-wrap:after{top:7%;left:7%;right:7%;bottom:7%;border-style:dashed;opacity:.45;animation:spin 55s linear infinite}
+.glow{position:absolute;top:-12%;left:-12%;right:-12%;bottom:-12%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#e6bc5d66 0,#a17a3622 38%,transparent 66%);opacity:.2;animation:breathe 6s ease-in-out infinite;will-change:opacity,transform}
+svg{position:relative;z-index:1;width:90%;height:90%;overflow:visible}
+.ring{fill:none;stroke:var(--gold);stroke-width:1.1;opacity:.8}
+.ring.dim{opacity:.45}.ring.faint{opacity:.5}
+.spin,.fast,.halo,.core{transform-box:fill-box;transform-origin:center}
+.spin{animation:spin 90s linear infinite}.spin.rev{animation-duration:70s;animation-direction:reverse}
+.fast{opacity:0;transition:opacity 1.2s;animation:spin 6s linear infinite reverse}
+.active .fast{opacity:.9}.done .fast{opacity:.4}
+.symbol{fill:none;stroke:#d5b66c;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transition:stroke 1.4s}
+.active .symbol{stroke:#ecd18a}
+.active .symbol path{stroke-dasharray:var(--len,700);animation:draw 2.6s cubic-bezier(.3,.6,.2,1) both}
+.symbol path:nth-child(2){animation-delay:.3s!important}.symbol path:nth-child(3){animation-delay:.6s!important}.symbol path:nth-child(4){animation-delay:.9s!important}
+.core{fill:#e8ce8a;animation:core 3.2s ease-in-out infinite}
+.halo{animation:halo 3.2s ease-in-out infinite}
+.active .halo,.active .core{animation-duration:.9s}.done .halo,.done .core{animation-duration:2.4s}
+.active .glow{animation:charge 1.4s ease-in-out infinite alternate}
+.done .glow{animation:done 3.2s ease-in-out infinite alternate}
+.ripple{position:absolute;top:8%;left:8%;right:8%;bottom:8%;border:1px solid #e6c36d;border-radius:50%;opacity:0;pointer-events:none;animation:ripple 1.6s ease-out forwards}
+.ripple.big{border-width:2px;animation-duration:2.4s}
+.flash{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;z-index:5;background:radial-gradient(circle at 50% 40%,#f2d48a 0,#c4a35d66 30%,transparent 70%)}
+.flash.go{animation:flash 1.8s ease-out}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{opacity:.16;transform:scale(.96)}50%{opacity:.38;transform:scale(1.04)}}
+@keyframes charge{from{opacity:.3;transform:scale(.98)}to{opacity:.9;transform:scale(1.1)}}
+@keyframes done{from{opacity:.5;transform:scale(1)}to{opacity:.85;transform:scale(1.07)}}
+@keyframes halo{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+@keyframes core{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,700)}to{stroke-dashoffset:0}}
+@keyframes ripple{0%{opacity:.8;transform:scale(.3)}100%{opacity:0;transform:scale(1.38)}}
+@keyframes flash{0%{opacity:0}12%{opacity:.85}100%{opacity:0}}
+.motto{font-size:13px;letter-spacing:.23em;color:#c9ad6d}
+.panel{margin:25px 0 15px;padding:17px 16px 14px;background:#0c0e0cdd;border:1px solid #514329;box-shadow:inset 0 0 25px #000;border-radius:3px;text-align:left;font:10px Arial,sans-serif;letter-spacing:.16em}
+.line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:#88764e}
+.line b{font-weight:400;color:#d4bd82;text-align:right}
+.progress{height:3px;background:#282318;margin:13px 0 12px;overflow:hidden}
+.bar{height:100%;width:0;background:#d1ad60;box-shadow:0 0 12px #e4bd69;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.message{text-align:center;color:#d3b66f;letter-spacing:.2em;min-height:14px}
+.controls{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:14px}
+button,input{font:11px Arial,sans-serif;letter-spacing:.16em;border-radius:3px;-webkit-appearance:none;appearance:none}
+button{border:1px solid #a58a50;background:linear-gradient(#c5a45e,#92713b);color:#090a08;padding:16px 12px;min-height:50px;font-weight:bold;cursor:pointer}
+button:active:not(:disabled){transform:scale(.98)}
+button.secondary{background:transparent;color:#c5a45e;border-color:#5d4a2b;padding-inline:17px}
+button:disabled{opacity:.65}
+button:focus-visible,input:focus-visible{outline:2px solid #e2c77e;outline-offset:2px}
+.destination{display:flex;align-items:center;gap:10px;margin-top:16px}
+.destination label{font:9px Arial,sans-serif;letter-spacing:.18em;color:#88764e;white-space:nowrap}
+input{min-width:0;width:100%;background:#0c0e0c;color:#e0c780;border:1px solid #514329;padding:12px;font-size:16px;-webkit-user-select:text;user-select:text;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.foot{font:8px Arial,sans-serif;letter-spacing:.2em;color:#625638;margin-top:25px;line-height:1.8}
+.glitch{animation:glitch .5s linear 1}
+@keyframes glitch{0%{transform:none}20%{transform:translateX(3px);text-shadow:-2px 0 #a44;opacity:.8}40%{transform:translateX(-3px);text-shadow:2px 0 #8a7}60%{transform:translateX(2px);opacity:.9}80%{transform:translateX(-1px)}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+ <div class="top"><span>SIC MUNDUS</span><span id="status">STANDBY</span></div>
+ <div class="kicker">TEMPORAL ACCESS SYSTEM</div>
+ <h1>THE PASSAGE</h1><div class="subtitle">A JOURNEY THROUGH TIME</div>
+ <div class="crest-wrap" id="crest" aria-label="Sic Mundus inspired temporal symbol">
+  <div class="glow"></div>
+  <svg viewBox="0 0 240 240" role="img" aria-hidden="true">
+   <defs>
+    <radialGradient id="cg"><stop offset="0" stop-color="#f6e2a4"/><stop offset=".4" stop-color="#e8ce8a" stop-opacity=".55"/><stop offset="1" stop-color="#e8ce8a" stop-opacity="0"/></radialGradient>
+    <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
+   <circle class="ring faint spin" cx="120" cy="120" r="114" stroke-dasharray="1.4 7.55"/>
+   <circle class="ring" cx="120" cy="120" r="108"/>
+   <circle class="ring spin rev" cx="120" cy="120" r="99" stroke-dasharray="2 6.89"/>
+   <circle class="ring dim" cx="120" cy="120" r="87"/>
+   <circle class="ring fast" cx="120" cy="120" r="76" stroke-dasharray="46 21.75 6 21.75" stroke-width="1.6"/>
+   <g class="symbol" filter="url(#gl)">
+    <path d="M120 25 C168 25 207 75 177 125 C151 168 89 168 63 125 C33 75 72 25 120 25Z"/>
+    <path d="M120 25 C72 25 33 75 63 125 C89 168 151 168 177 125 C207 75 168 25 120 25Z" opacity=".85"/>
+    <path d="M120 25 C120 70 158 91 158 120 C158 161 82 161 82 120 C82 91 120 70 120 25Z"/>
+    <path d="M120 25V215M25 120H215" opacity=".24" stroke-width="1"/>
+   </g>
+   <circle class="halo" cx="120" cy="120" r="26" fill="url(#cg)"/>
+   <circle class="core" cx="120" cy="120" r="4.5"/>
+  </svg>
+ </div>
+ <div class="motto">SIC MUNDUS CREATUS EST</div>
+ <div class="destination"><label for="year">DESTINATION YEAR</label><input id="year" inputmode="numeric" type="number" value="1986" min="1" max="9999" aria-label="Destination year"></div>
+ <section class="panel">
+  <div class="line"><span>TEMPORAL LINK</span><b id="link">OFFLINE</b></div>
+  <div class="line"><span>CORE STATUS</span><b id="core">DORMANT</b></div>
+  <div class="line"><span>DESTINATION</span><b id="target">1986</b></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="message" id="message" aria-live="polite">AWAITING INPUT</div>
+ </section>
+ <div class="controls"><button id="start">INITIATE SEQUENCE</button><button class="secondary" id="reset">RESET</button></div>
+ <div class="foot">THE BEGINNING IS THE END.<br>THE END IS THE BEGINNING.</div>
+</main>
+<div class="flash" id="flash"></div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),app=$('app'),yr=$('year'),btn=$('start'),PRESENT=new Date().getFullYear();
+ const stages=[
+  ['POWERING UP','CALIBRATING TEMPORAL CORE','SEARCHING',14],
+  ['SEARCHING','LOCATING TEMPORAL WINDOW','SEARCHING',36],
+  ['LOCKING','DESTINATION COORDINATES FOUND','CONNECTED',62],
+  ['STABILIZING','TEMPORAL BRIDGE FORMING','CONNECTED',86],
+  ['STABLE','TEMPORAL ACCESS GRANTED','STABLE',100]
+ ];
+ const TIMES=[900,2600,4300,6000,7700];
+ let timers=[],raf=0,typer=0,au=null,drone=null;
+ const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
+ document.querySelectorAll('.symbol path').forEach(p=>{try{p.style.setProperty('--len',Math.ceil(p.getTotalLength())+2)}catch(e){}});
+
+ /* ---------- sound (starts only after a tap; iPhone needs this) ---------- */
+ function ctx(){try{if(!au){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;au=new AC()}if(au.state==='suspended')au.resume();return au}catch(e){return null}}
+ function tone(f,d=.2,v=.05,type='sine'){const a=ctx();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+ function startDrone(){const a=ctx();if(!a)return;try{const t=a.currentTime,o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';f.type='lowpass';f.Q.value=4;o.frequency.setValueAtTime(48,t);o.frequency.exponentialRampToValueAtTime(130,t+7.5);f.frequency.setValueAtTime(160,t);f.frequency.exponentialRampToValueAtTime(1100,t+7.5);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.04,t+1.2);o.connect(f);f.connect(g);g.connect(a.destination);o.start(t);drone={o,g}}catch(e){}}
+ function stopDrone(fade){if(!drone)return;try{const t=au.currentTime;drone.g.gain.cancelScheduledValues(t);drone.g.gain.setValueAtTime(Math.max(drone.g.gain.value,.0001),t);drone.g.gain.linearRampToValueAtTime(.0001,t+fade);drone.o.stop(t+fade+.05)}catch(e){}drone=null}
+
+ /* ---------- visual helpers ---------- */
+ function retrigger(el,cls,ms){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms)}
+ function ripple(big){const r=document.createElement('span');r.className='ripple'+(big?' big':'');$('crest').appendChild(r);setTimeout(()=>r.remove(),big?2600:1700)}
+ function say(txt){clearInterval(typer);const m=$('message');let i=0;m.textContent='';typer=setInterval(()=>{m.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(typer)},22)}
+ function roll(to,ms,done){cancelAnimationFrame(raf);const t0=performance.now();(function f(n){const p=Math.min(1,Math.max(0,(n-t0)/ms)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;$('target').textContent=String(Math.round(PRESENT+(to-PRESENT)*e));if(p<1)raf=requestAnimationFrame(f);else if(done)done()})(t0)}
+
+ function stage(n){const s=stages[n-1];$('core').textContent=s[0];$('link').textContent=s[2];$('bar').style.width=s[3]+'%';$('status').textContent=n===5?'ACCESS GRANTED':'SEQUENCE 0'+n;say(s[1]);tone(180+n*90,.3,.05);ripple(n===5)}
+
+ function halt(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);clearInterval(typer);stopDrone(.2);document.querySelectorAll('.ripple').forEach(r=>r.remove())}
+ function reset(){halt();app.classList.remove('active','done');$('status').textContent='STANDBY';$('link').textContent='OFFLINE';$('core').textContent='DORMANT';$('message').textContent='AWAITING INPUT';$('bar').style.width='0%';$('target').textContent=yr.value||'—';btn.disabled=false;btn.textContent='INITIATE SEQUENCE'}
+
+ function run(){
+  const y=parseInt(yr.value,10);
+  if(!(y>=1&&y<=9999)){say('ENTER A YEAR FROM 1 TO 9999');yr.focus();return}
+  ctx();yr.blur();halt();
+  app.classList.remove('active','done');void app.offsetWidth;app.classList.add('active');
+  btn.disabled=true;btn.textContent='SEQUENCE ACTIVE';
+  $('target').textContent=PRESENT;$('status').textContent='INITIALIZING';$('link').textContent='OFFLINE';$('core').textContent='DORMANT';$('bar').style.width='4%';
+  say('ESTABLISHING TEMPORAL LINK');tone(110,.5,.05);ripple();startDrone();
+  TIMES.forEach((t,i)=>later(t,()=>stage(i+1)));
+  later(TIMES[1],()=>roll(y,2000,()=>tone(880,.35,.04)));
+  later(TIMES[2],()=>{retrigger(app,'glitch',600);tone(70,.3,.05,'square')});
+  later(TIMES[4],()=>{
+   app.classList.add('done');retrigger($('flash'),'go',1900);retrigger(app,'glitch',600);stopDrone(2);
+   [220,330,440,659].forEach((f,i)=>later(i*110,()=>tone(f,3,.03)));
+   btn.disabled=false;btn.textContent='INITIATE AGAIN';
+  });
+ }
+ btn.addEventListener('click',run);$('reset').addEventListener('click',reset);
+ yr.addEventListener('input',()=>{if(!app.classList.contains('active'))$('target').textContent=yr.value||'—'});
+ yr.addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})})}</script>
+</body></html>
